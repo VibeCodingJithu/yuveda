@@ -55,6 +55,7 @@ jobs:
           args: >-
             --no-progress
             --exclude-loopback
+            --root-dir "$GITHUB_WORKSPACE/dist"
             './dist/**/*.html'
           fail: true
           jobSummary: true
