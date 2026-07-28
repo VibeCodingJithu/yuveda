@@ -1,0 +1,67 @@
+---
+// Everything in this component is derived automatically from the tutorial's
+// JSON fields. You never write SEO by hand — you fill in the JSON, and this
+// turns it into <title>, meta description, Open Graph tags, and the two
+// structured-data blocks Google uses for rich results (HowTo + FAQ).
+
+interface Step { heading: string; body: string; }
+interface Faq { q: string; a: string; }
+interface Tutorial {
+  title: string;
+  description: string;
+  keywords: string[];
+  updated: string;
+  steps: Step[];
+  faqs: Faq[];
+}
+
+const { tutorial } = Astro.props as { tutorial: Tutorial };
+const siteName = 'Yuveda';
+const pageTitle = `${tutorial.title} | ${siteName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const howToLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: tutorial.title,
+  description: tutorial.description,
+  step: tutorial.steps.map((s, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: s.heading,
+    text: s.body,
+  })),
+};
+
+const faqLd =
+  tutorial.faqs && tutorial.faqs.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: tutorial.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : null;
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={tutorial.description} />
+{tutorial.keywords?.length && (
+  <meta name="keywords" content={tutorial.keywords.join(', ')} />
+)}
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="article" />
+<meta property="og:title" content={tutorial.title} />
+<meta property="og:description" content={tutorial.description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={siteName} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={tutorial.title} />
+<meta name="twitter:description" content={tutorial.description} />
+
+<script type="application/ld+json" set:html={JSON.stringify(howToLd)} />
+{faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}

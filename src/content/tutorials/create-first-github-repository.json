@@ -1,0 +1,52 @@
+{
+  "title": "How to Create Your First GitHub Repository",
+  "slug": "create-first-github-repository",
+  "category": "github",
+  "description": "A step-by-step beginner guide to creating and initializing your first repository on GitHub, from signing in to your first commit.",
+  "keywords": ["github", "repository", "git", "version control", "beginner"],
+  "difficulty": "beginner",
+  "updated": "2026-07-27",
+  "coverImage": "/images/github/create-repo.png",
+  "steps": [
+    {
+      "heading": "Sign in to GitHub",
+      "body": "Open github.com in your browser and log in to your account. If you don't have one yet, click Sign up and create a free account first.",
+      "image": null,
+      "code": null
+    },
+    {
+      "heading": "Start a new repository",
+      "body": "In the top-right corner of any GitHub page, click the plus icon and choose New repository. This opens the repository creation form.",
+      "image": null,
+      "code": null
+    },
+    {
+      "heading": "Name your repository",
+      "body": "Give the repository a short, descriptive name using lowercase letters and hyphens, such as my-first-project. Add an optional description so visitors understand what it contains.",
+      "image": null,
+      "code": null
+    },
+    {
+      "heading": "Add a README and choose visibility",
+      "body": "Tick the Add a README file option so your repository has a landing page. Then choose Public if anyone may see it, or Private if only you should. Click Create repository.",
+      "image": null,
+      "code": null
+    },
+    {
+      "heading": "Clone it to your computer",
+      "body": "To work on the code locally, copy the repository URL from the green Code button and run the clone command in your terminal.",
+      "image": null,
+      "code": "git clone https://github.com/your-username/my-first-project.git"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is GitHub free to use?",
+      "a": "Yes. GitHub offers a free plan that includes unlimited public and private repositories for individuals."
+    },
+    {
+      "q": "What is the difference between public and private repositories?",
+      "a": "A public repository can be viewed by anyone on the internet, while a private repository is visible only to you and the collaborators you invite."
+    }
+  ]
+}

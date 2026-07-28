@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 132" width="404" height="132" role="img" aria-label="Yuveda, a Yubhian Technologies product">
+  <rect x="8" y="10" width="112" height="112" rx="28" fill="#2A2472"/>
+  <g transform="translate(64,66) scale(1.05)">
+    <path d="M0 -36 C -21 -9, -26 16, 0 37 C 26 16, 21 -9, 0 -36 Z" fill="#E39A2B"/>
+    <path d="M0 -11 C -10 3, -13 17, 0 29 C 13 17, 10 3, 0 -11 Z" fill="#F7CA73"/>
+  </g>
+  <text x="142" y="80" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="600" letter-spacing="-1"><tspan fill="#2A2472">Yu</tspan><tspan fill="#E39A2B">veda</tspan></text>
+  <text x="145" y="108" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#85829A" letter-spacing="0.4">a Yubhian Technologies product</text>
+</svg>

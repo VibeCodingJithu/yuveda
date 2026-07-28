@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+
+// This is the engine: for every tutorial JSON file, Astro builds one static
+// HTML page at /{category}/{slug}. Add a JSON file → get a new page. That's it.
+export async function getStaticPaths() {
+  const entries = await getCollection('tutorials');
+  const items = entries.map((e) => ({
+    title: e.data.title,
+    slug: e.data.slug,
+    category: e.data.category,
+  }));
+
+  return entries.map((entry) => ({
+    params: { category: entry.data.category, slug: entry.data.slug },
+    props: { tutorial: entry.data, items },
+  }));
+}
+
+const { tutorial, items } = Astro.props;
+---
+
+<DocsLayout tutorial={tutorial} items={items} />

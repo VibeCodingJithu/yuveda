@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+
+const entries = await getCollection('tutorials');
+const tutorials = entries.map((e) => e.data);
+const canonical = new URL('/', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Yuveda — learn the tools worth knowing, step by step</title>
+    <meta
+      name="description"
+      content="Yuveda is a growing library of clear, step-by-step tutorials on developer tools like GitHub and Weka. A Yubhian Technologies product."
+    />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Yuveda — learn the tools worth knowing" />
+    <meta property="og:site_name" content="Yuveda" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <img src="/logo.svg" alt="Yuveda — a Yubhian Technologies product" height="34" />
+      </a>
+    </header>
+
+    <section class="hero">
+      <p class="hero-eyebrow">The lamp of knowledge</p>
+      <h1>Learn the tools worth knowing — one clear step at a time.</h1>
+      <p class="hero-sub">
+        Practical, no-fluff tutorials on the tools developers actually use. Written to be
+        followed, not skimmed.
+      </p>
+    </section>
+
+    <main class="home-main">
+      <h2 class="section-label">Tutorials</h2>
+      <div class="card-grid">
+        {tutorials.map((t) => (
+          <a class="card" href={`/${t.category}/${t.slug}`}>
+            <span class="card-cat">{t.category}</span>
+            <span class="card-title">{t.title}</span>
+            <span class="card-desc">{t.description}</span>
+            <span class="card-meta">{t.difficulty} · {t.steps.length} steps</span>
+          </a>
+        ))}
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Yuveda — a Yubhian Technologies product</p>
+    </footer>
+  </body>
+</html>

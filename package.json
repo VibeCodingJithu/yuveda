@@ -1,0 +1,17 @@
+{
+  "name": "yuveda",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yuveda — a step-by-step tutorial platform. A Yubhian Technologies product.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^4.16.18",
+    "@astrojs/sitemap": "3.2.1"
+  }
+}

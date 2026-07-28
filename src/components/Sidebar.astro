@@ -1,0 +1,31 @@
+---
+interface Item { title: string; slug: string; category: string; }
+const { items, current } = Astro.props as { items: Item[]; current?: string };
+
+// Group tutorials by category so the sidebar reads like a table of contents.
+const byCategory: Record<string, Item[]> = {};
+for (const it of items) {
+  (byCategory[it.category] ??= []).push(it);
+}
+const categories = Object.keys(byCategory).sort();
+---
+
+<nav class="sidebar" aria-label="Tutorials">
+  {categories.map((cat) => (
+    <div class="sidebar-group">
+      <p class="sidebar-cat">{cat}</p>
+      <ul>
+        {byCategory[cat].map((it) => (
+          <li>
+            <a
+              href={`/${it.category}/${it.slug}`}
+              class={current === it.slug ? 'active' : ''}
+            >
+              {it.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>

@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Sidebar from '../components/Sidebar.astro';
+
+const { tutorial, items } = Astro.props;
+
+const slugify = (s: string) =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+const toc = tutorial.steps.map((s: any) => ({ id: slugify(s.heading), heading: s.heading }));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Seo tutorial={tutorial} />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <img src="/logo.svg" alt="Yuveda — a Yubhian Technologies product" height="34" />
+      </a>
+    </header>
+
+    <div class="shell">
+      <aside class="col-sidebar">
+        <Sidebar items={items} current={tutorial.slug} />
+      </aside>
+
+      <main class="col-main">
+        <p class="crumb">{tutorial.category} · {tutorial.difficulty}</p>
+        <h1>{tutorial.title}</h1>
+        <p class="lede">{tutorial.description}</p>
+        <p class="updated">Last updated {tutorial.updated}</p>
+
+        {tutorial.steps.map((step: any, i: number) => (
+          <section class="step" id={slugify(step.heading)}>
+            <h2><span class="step-num">{i + 1}</span>{step.heading}</h2>
+            <p>{step.body}</p>
+            {step.image && <img class="step-img" src={step.image} alt={step.heading} loading="lazy" />}
+            {step.code && <pre><code>{step.code}</code></pre>}
+          </section>
+        ))}
+
+        {tutorial.faqs?.length > 0 && (
+          <section class="faqs">
+            <h2>Frequently asked questions</h2>
+            {tutorial.faqs.map((f: any) => (
+              <div class="faq">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </section>
+        )}
+      </main>
+
+      <aside class="col-toc">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ul>
+            {toc.map((t: any) => (
+              <li><a href={`#${t.id}`}>{t.heading}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <p>Yuveda — a Yubhian Technologies product</p>
+    </footer>
+  </body>
+</html>

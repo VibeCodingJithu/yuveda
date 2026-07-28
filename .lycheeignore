@@ -1,0 +1,7 @@
+# lychee link checker excludes (regex patterns, one per line).
+# https://github.com/lycheeverse/lychee
+
+# The production domain (astro.config.mjs `site`) isn't deployed yet, so
+# self-referential canonical/OG URLs to it would always fail. Remove this line
+# once https://yuveda.yubhiantechnologies.in is live.
+^https://yuveda\.yubhiantechnologies\.in

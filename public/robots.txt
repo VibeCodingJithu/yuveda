@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yuveda.yubhiantechnologies.in/sitemap-index.xml

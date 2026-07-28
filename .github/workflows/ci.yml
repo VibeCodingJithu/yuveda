@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build & validate JSON-LD
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      # Zod schema validation happens inside this build — a malformed tutorial
+      # JSON file fails the build with a clear error.
+      - run: npm run build
+
+      - name: Validate JSON-LD structured data
+        run: node scripts/validate-jsonld.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+
+  broken-links:
+    name: Broken link check
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      # Pinned to the v2.9.0 release commit (not a floating tag) — see
+      # https://github.com/lycheeverse/lychee-action/releases/tag/v2.9.0
+      - name: Lychee link check
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --exclude-loopback
+            './dist/**/*.html'
+          fail: true
+          jobSummary: true
+
+  lighthouse:
+    name: Lighthouse CI (performance + SEO budget)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      # Pinned to the 12.6.2 release commit (not a floating tag) — see
+      # https://github.com/treosh/lighthouse-ci-action/releases/tag/12.6.2
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
+        with:
+          configPath: './.lighthouserc.json'
+          uploadArtifacts: true
+          temporaryPublicStorage: true
